@@ -1,0 +1,34 @@
+# Configuration for bridge inspection mission
+
+structure:
+  name: "Highway Bridge"
+  type: "bridge"
+  dimensions:
+    length: 100  # meters
+    width: 20
+    height: 15
+  center: [0, 0, 0]  # [x, y, z] in meters
+
+mission:
+  num_drones: 4
+  altitude_range: [3, 25]  # min and max altitude in meters
+  overlap_percentage: 70  # Image overlap for SfM
+  photo_interval: 1.5  # seconds between photos
+  altitude_levels: 3  # Number of altitude levels to scan
+
+drone:
+  max_speed: 4.0  # m/s (slower for bridge inspection)
+  max_altitude: 30.0
+  min_altitude: 2.0
+  safety_radius: 2.5  # meters between drones
+  camera:
+    resolution: [4000, 3000]  # [width, height]
+    fov: 84  # degrees
+    overlap: 75  # Higher overlap for better reconstruction
+
+output:
+  base_dir: "output"
+  save_images: true
+  save_telemetry: true
+  generate_3d_model: true
+  colmap_quality: "high"  # low, medium, high

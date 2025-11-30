@@ -1,0 +1,33 @@
+# Configuration for building inspection mission
+
+structure:
+  name: "Office Building"
+  type: "building"
+  dimensions:
+    length: 50  # meters
+    width: 30
+    height: 25
+  center: [0, 0, 0]  # [x, y, z] in meters
+
+mission:
+  num_drones: 3
+  altitude_range: [5, 30]  # min and max altitude in meters
+  overlap_percentage: 70  # Image overlap for SfM
+  photo_interval: 2  # seconds between photos
+  altitude_levels: 3  # Number of altitude levels to scan
+
+drone:
+  max_speed: 5.0  # m/s
+  max_altitude: 30.0
+  min_altitude: 2.0
+  safety_radius: 2.0  # meters between drones
+  camera:
+    resolution: [4000, 3000]  # [width, height]
+    fov: 84  # degrees
+    overlap: 70  # percentage
+
+output:
+  base_dir: "output"
+  save_images: true
+  save_telemetry: true
+  generate_3d_model: true
